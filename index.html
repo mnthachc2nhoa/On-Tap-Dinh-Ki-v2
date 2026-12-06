@@ -1,0 +1,952 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <title>ÔN TẬP KIỂM TRA CUỐI  KỲ I - TRƯỜNG THCS NINH HÒA</title>
+  <style>
+    :root {
+      --primary: #1d4ed8;
+      --secondary: #0284c7;
+      --light-bg: #eff6ff;
+      --border-tint: #bfdbfe;
+      --text-tint: #1e3a8a;
+      --header-grad: linear-gradient(135deg, #1e3a8a 0%, #2563eb 55%, #0284c7 100%);
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background-color: #f1f5f9;
+      color: #1e293b;
+      line-height: 1.5;
+      padding-bottom: 36px;
+    }
+
+    /* ĐẦU TRANG (HEADER) */
+    .portal-header {
+      background: var(--header-grad);
+      color: #ffffff;
+      padding: 28px 16px 38px;
+      text-align: center;
+      border-bottom-left-radius: 26px;
+      border-bottom-right-radius: 26px;
+      box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.2);
+      position: relative;
+      overflow: hidden;
+    }
+    .header-inner {
+      max-width: 820px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 2;
+    }
+    .school-row {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      font-size: 12.5px;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+      opacity: 0.95;
+      margin-bottom: 10px;
+    }
+    .year-pill {
+      background: rgba(255, 255, 255, 0.22);
+      padding: 2px 10px;
+      border-radius: 99px;
+      font-size: 11.5px;
+    }
+    .exam-badge {
+      display: inline-block;
+      background: #ffffff;
+      color: var(--primary);
+      font-size: 18px;
+      font-weight: 800;
+      padding: 9px 20px;
+      border-radius: 16px;
+      box-shadow: 0 6px 15px rgba(0, 0, 0, 0.14);
+      margin: 4px 0 10px;
+      line-height: 1.3;
+    }
+    @media (min-width: 640px) {
+      .exam-badge { font-size: 22px; padding: 10px 26px; }
+    }
+    .teacher-line {
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.92);
+      font-weight: 500;
+    }
+
+    /* KHUNG NỘI DUNG CHÍNH */
+    .main-wrap {
+      max-width: 820px;
+      margin: -18px auto 0;
+      padding: 0 14px;
+      position: relative;
+      z-index: 5;
+    }
+
+    /* THÔNG BÁO DẶN DÒ */
+    .notice-banner {
+      background: #fffbeb;
+      border: 1.5px solid #fde68a;
+      border-left: 5px solid #f59e0b;
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.04);
+    }
+    .notice-icon { font-size: 18px; line-height: 1.3; }
+    .notice-content { font-size: 13.5px; color: #78350f; font-weight: 500; }
+
+    /* THANH LỌC KHỐI LỚP */
+    .filter-bar {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 4px 2px 10px;
+      margin-bottom: 8px;
+      scrollbar-width: none;
+    }
+    .filter-bar::-webkit-scrollbar { display: none; }
+    .filter-chip {
+      flex: 0 0 auto;
+      padding: 8px 15px;
+      border-radius: 99px;
+      border: 1.5px solid #cbd5e1;
+      background: #ffffff;
+      color: #475569;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+    }
+    .filter-chip.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+      box-shadow: 0 4px 10px rgba(37, 99, 235, 0.25);
+    }
+
+    /* THẺ MÔN HỌC */
+    .subjects-list {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .subject-card {
+      background: #ffffff;
+      border-radius: 20px;
+      padding: 16px;
+      border: 1px solid #e2e8f0;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
+    }
+    .subject-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+      padding-bottom: 12px;
+      border-bottom: 1px dashed #e2e8f0;
+    }
+    .subject-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      background: var(--light-bg);
+      border: 1px solid var(--border-tint);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      flex-shrink: 0;
+    }
+    .subject-title {
+      margin: 0;
+      font-size: 17.5px;
+      font-weight: 800;
+      color: #0f172a;
+    }
+    .subject-desc {
+      margin: 2px 0 0;
+      font-size: 13px;
+      color: #64748b;
+    }
+
+    /* LƯỚI CÁC KHỐI LỚP (2 CỘT TRÊN MOBILE) */
+    .grades-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+    @media (min-width: 640px) {
+      .grades-grid { grid-template-columns: repeat(4, 1fr); }
+    }
+    .grade-btn {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      text-decoration: none;
+      padding: 12px;
+      border-radius: 14px;
+      border: 1.5px solid var(--border-tint);
+      background: var(--light-bg);
+      color: #1e293b;
+      transition: transform 0.15s, box-shadow 0.15s;
+      text-align: left;
+      cursor: pointer;
+      min-height: 76px;
+    }
+    .grade-open:active { transform: scale(0.97); }
+    .grade-open:hover {
+      box-shadow: 0 6px 14px rgba(15, 23, 42, 0.08);
+      border-color: var(--primary);
+    }
+    .grade-soon {
+      background: #f8fafc;
+      border-color: #e2e8f0;
+      opacity: 0.72;
+    }
+    .grade-top {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      margin-bottom: 6px;
+    }
+    .grade-pill {
+      display: inline-block;
+      align-self: flex-start;
+      background: var(--primary);
+      color: #ffffff;
+      font-size: 12.5px;
+      font-weight: 800;
+      padding: 2px 9px;
+      border-radius: 8px;
+    }
+    .grade-soon .grade-pill {
+      background: #64748b;
+    }
+    .grade-type-tag {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--text-tint);
+    }
+    .soon-tag { color: #b45309; }
+    .grade-note {
+      font-size: 12px;
+      color: #475569;
+      line-height: 1.35;
+    }
+
+    /* CHÂN TRANG & TIỆN ÍCH */
+    .portal-footer {
+      max-width: 820px;
+      margin: 24px auto 0;
+      padding: 0 14px;
+      text-align: center;
+    }
+    .footer-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .util-btn {
+      padding: 10px 16px;
+      border-radius: 12px;
+      border: 1.5px solid #cbd5e1;
+      background: #ffffff;
+      color: #334155;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.04);
+    }
+    .util-btn:active { transform: scale(0.97); }
+    .copyright {
+      font-size: 12px;
+      color: #94a3b8;
+    }
+
+    /* HỘP THOẠI MÃ QR & THÔNG BÁO */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.6);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-card {
+      background: #ffffff;
+      border-radius: 24px;
+      padding: 22px;
+      max-width: 340px;
+      width: 100%;
+      text-align: center;
+      box-shadow: 0 20px 35px rgba(0, 0, 0, 0.25);
+    }
+    #qr-canvas {
+      border: 8px solid #ffffff;
+      border-radius: 14px;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.1);
+      margin: 12px auto;
+      display: block;
+      max-width: 100%;
+    }
+    .toast-msg {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(80px);
+      background: #0f172a;
+      color: #ffffff;
+      padding: 10px 18px;
+      border-radius: 99px;
+      font-size: 13px;
+      font-weight: 600;
+      opacity: 0;
+      transition: all 0.3s;
+      z-index: 120;
+      white-space: nowrap;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+    }
+    .toast-msg.show {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+    }
+    .empty-box {
+      background: #fff;
+      border-radius: 20px;
+      padding: 32px 16px;
+      text-align: center;
+      border: 1.5px dashed #cbd5e1;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ĐẦU TRANG -->
+  <header class="portal-header">
+    <div class="header-inner">
+      <div class="school-row">
+        <span>🏫 TRƯỜNG THCS NINH HÒA</span>
+        <span class="year-pill">Năm học 2026 - 2027</span>
+      </div>
+      <div>
+        <div class="exam-badge">ÔN TẬP KIỂM TRA CUỐI  KỲ I</div>
+      </div>
+      <div class="teacher-line">GV: Mai Ngọc Thạch • Tổ Toán - Tin học</div>
+    </div>
+  </header>
+
+  <!-- NỘI DUNG CHÍNH -->
+  <main class="main-wrap">
+    <div class="notice-banner">
+             <span class="notice-icon">📢</span>
+             <div class="notice-content">Các em chọn đúng môn học và khối lớp của mình để luyện tập. Hoàn thành bài trước thứ 6 nhé!</div>
+           </div>
+
+    <!-- Thanh lọc nhanh theo Khối -->
+    <div class="filter-bar" id="grade-filter-bar">
+      <button type="button" class="filter-chip active" data-grade="all" onclick="filterByGrade('all', this)">Tất cả khối</button><button type="button" class="filter-chip" data-grade="6" onclick="filterByGrade('6', this)">Khối 6</button><button type="button" class="filter-chip" data-grade="7" onclick="filterByGrade('7', this)">Khối 7</button><button type="button" class="filter-chip" data-grade="8" onclick="filterByGrade('8', this)">Khối 8</button><button type="button" class="filter-chip" data-grade="9" onclick="filterByGrade('9', this)">Khối 9</button>
+    </div>
+
+    <!-- Danh sách Môn học -->
+    <div class="subjects-list" id="subjects-list">
+      
+              <article class="subject-card" data-grades="6,7,8,9">
+                <div class="subject-header">
+                  <div class="subject-icon">💻</div>
+                  <div class="subject-meta">
+                    <h3 class="subject-title">Tin học</h3>
+                    <p class="subject-desc">Ôn tập trắc nghiệm &amp; lý thuyết trọng tâm</p>
+                  </div>
+                </div>
+                <div class="grades-grid">
+                  
+                  <a href="OnTap_CK1_Tin_6.html" target="_blank" rel="noopener noreferrer" class="grade-btn grade-open" data-grade="6">
+                    <div class="grade-top">
+                      <span class="grade-pill">Khối 6</span>
+                      <span class="grade-type-tag link-quiz">📝 Làm bài ôn tập</span>
+                    </div>
+                    <div class="grade-note">Làm ít nhất 2 lần nhé!</div>
+                  </a>
+                
+                  <a href="OnTap_CK1_Tin_7.html" target="_blank" rel="noopener noreferrer" class="grade-btn grade-open" data-grade="7">
+                    <div class="grade-top">
+                      <span class="grade-pill">Khối 7</span>
+                      <span class="grade-type-tag link-quiz">📝 Làm bài ôn tập</span>
+                    </div>
+                    <div class="grade-note">Làm ít nhất 2 lần nhé!</div>
+                  </a>
+                
+                  <a href="OnTap_CK1_Tin_8.html" target="_blank" rel="noopener noreferrer" class="grade-btn grade-open" data-grade="8">
+                    <div class="grade-top">
+                      <span class="grade-pill">Khối 8</span>
+                      <span class="grade-type-tag link-quiz">📝 Làm bài ôn tập</span>
+                    </div>
+                    <div class="grade-note">Làm ít nhất 2 lần nhé!</div>
+                  </a>
+                
+                  <a href="OnTap_CK1_Tin_9.html" target="_blank" rel="noopener noreferrer" class="grade-btn grade-open" data-grade="9">
+                    <div class="grade-top">
+                      <span class="grade-pill">Khối 9</span>
+                      <span class="grade-type-tag link-quiz">📝 Làm bài ôn tập</span>
+                    </div>
+                    <div class="grade-note">Làm ít nhất 2 lần nhé!</div>
+                  </a>
+                
+                </div>
+              </article>
+            
+              <article class="subject-card" data-grades="6,7">
+                <div class="subject-header">
+                  <div class="subject-icon">⚙️</div>
+                  <div class="subject-meta">
+                    <h3 class="subject-title">Công nghệ</h3>
+                    <p class="subject-desc">Hệ thống câu hỏi ôn tập theo chủ đề</p>
+                  </div>
+                </div>
+                <div class="grades-grid">
+                  
+                  <a href="OnTap_CK1_CN_6.html" target="_blank" rel="noopener noreferrer" class="grade-btn grade-open" data-grade="6">
+                    <div class="grade-top">
+                      <span class="grade-pill">Khối 6</span>
+                      <span class="grade-type-tag link-quiz">📝 Làm bài ôn tập</span>
+                    </div>
+                    <div class="grade-note">Làm ít nhất 5 lần nhé!</div>
+                  </a>
+                
+                  <a href="OnTap_CK1_CN_7.html" target="_blank" rel="noopener noreferrer" class="grade-btn grade-open" data-grade="7">
+                    <div class="grade-top">
+                      <span class="grade-pill">Khối 7</span>
+                      <span class="grade-type-tag link-quiz">📝 Làm bài ôn tập</span>
+                    </div>
+                    <div class="grade-note">Làm ít nhất 5 lần nhé!</div>
+                  </a>
+                
+                </div>
+              </article>
+            
+              <article class="subject-card" data-grades="8">
+                <div class="subject-header">
+                  <div class="subject-icon">💻</div>
+                  <div class="subject-meta">
+                    <h3 class="subject-title">GDCD</h3>
+                    <p class="subject-desc">Bài tập tình huống &amp; trắc nghiệm chuẩn</p>
+                  </div>
+                </div>
+                <div class="grades-grid">
+                  
+                  <a href="OnTap_CK1_GDCD_8.html" target="_blank" rel="noopener noreferrer" class="grade-btn grade-open" data-grade="8">
+                    <div class="grade-top">
+                      <span class="grade-pill">Khối 8</span>
+                      <span class="grade-type-tag link-quiz">📝 Làm bài ôn tập</span>
+                    </div>
+                    <div class="grade-note">Chúc các em  vui vẻ!</div>
+                  </a>
+                
+                </div>
+              </article>
+            
+    </div>
+  </main>
+
+  <!-- CHÂN TRANG -->
+  <footer class="portal-footer">
+    <div class="footer-actions">
+      <button type="button" class="util-btn" onclick="copyPageLink()">
+        <span>📋</span> <span>Sao chép link trang</span>
+      </button>
+      <button type="button" class="util-btn" onclick="openQrModal()">
+        <span>📲</span> <span>Hiện mã QR lớp học</span>
+      </button>
+    </div>
+    <div class="copyright">Cổng Ôn Tập & Kiểm Tra Trực Tuyến • TRƯỜNG THCS NINH HÒA</div>
+  </footer>
+
+  <!-- MODAL HIỂN THỊ MÃ QR THUẦN NGOẠI TUYẾN -->
+  <div class="modal-backdrop" id="qr-modal" onclick="closeQrModal(event)">
+    <div class="modal-card" onclick="event.stopPropagation()">
+      <div style="font-weight: 800; font-size: 16px; color: #0f172a;">📲 Quét mã QR để vào ôn tập</div>
+      <div style="font-size: 12.5px; color: #64748b; margin-top: 3px;">Giơ camera điện thoại hoặc Zalo để quét</div>
+      <canvas id="qr-canvas" width="220" height="220"></canvas>
+      <div id="qr-url-text" style="font-size: 11px; color: #64748b; word-break: break-all; margin-bottom: 12px;"></div>
+      <button type="button" onclick="document.getElementById('qr-modal').classList.remove('open')" style="width: 100%; padding: 10px; border-radius: 12px; border: none; background: var(--primary); color: #fff; font-weight: 700; font-size: 14px; cursor: pointer;">
+        Đóng lại
+      </button>
+    </div>
+  </div>
+
+  <!-- TOAST THÔNG BÁO -->
+  <div class="toast-msg" id="student-toast"></div>
+
+  <!-- DỮ LIỆU CẤU HÌNH ĐỂ TÁI NẠP VÀO CÔNG CỤ -->
+  <script id="portal-config" type="application/json">
+{
+  "schoolName": "TRƯỜNG THCS NINH HÒA",
+  "schoolYear": "2026 - 2027",
+  "examTitle": "ÔN TẬP KIỂM TRA CUỐI  KỲ I",
+  "teacherInfo": "GV: Mai Ngọc Thạch • Tổ Toán - Tin học",
+  "noticeText": "Các em chọn đúng môn học và khối lớp của mình để luyện tập. Hoàn thành bài trước thứ 6 nhé!",
+  "themeId": "ocean",
+  "subjects": [
+    {
+      "id": "sub_1",
+      "enabled": true,
+      "name": "Tin học",
+      "icon": "💻",
+      "description": "Ôn tập trắc nghiệm & lý thuyết trọng tâm",
+      "grades": {
+        "6": {
+          "status": "open",
+          "url": "OnTap_CK1_Tin_6.html",
+          "note": "Làm ít nhất 2 lần nhé!"
+        },
+        "7": {
+          "status": "open",
+          "url": "OnTap_CK1_Tin_7.html",
+          "note": "Làm ít nhất 2 lần nhé!"
+        },
+        "8": {
+          "status": "open",
+          "url": "OnTap_CK1_Tin_8.html",
+          "note": "Làm ít nhất 2 lần nhé!"
+        },
+        "9": {
+          "status": "open",
+          "url": "OnTap_CK1_Tin_9.html",
+          "note": "Làm ít nhất 2 lần nhé!"
+        }
+      }
+    },
+    {
+      "id": "sub_2",
+      "enabled": true,
+      "name": "Công nghệ",
+      "icon": "⚙️",
+      "description": "Hệ thống câu hỏi ôn tập theo chủ đề",
+      "grades": {
+        "6": {
+          "status": "open",
+          "url": "OnTap_CK1_CN_6.html",
+          "note": "Làm ít nhất 5 lần nhé!"
+        },
+        "7": {
+          "status": "open",
+          "url": "OnTap_CK1_CN_7.html",
+          "note": "Làm ít nhất 5 lần nhé!"
+        },
+        "8": {
+          "status": "hidden",
+          "url": "",
+          "note": ""
+        },
+        "9": {
+          "status": "hidden",
+          "url": "",
+          "note": ""
+        }
+      }
+    },
+    {
+      "id": "sub_3",
+      "enabled": true,
+      "name": "GDCD",
+      "icon": "💻",
+      "description": "Bài tập tình huống & trắc nghiệm chuẩn",
+      "grades": {
+        "6": {
+          "status": "hidden",
+          "url": "",
+          "note": ""
+        },
+        "7": {
+          "status": "hidden",
+          "url": "",
+          "note": ""
+        },
+        "8": {
+          "status": "open",
+          "url": "OnTap_CK1_GDCD_8.html",
+          "note": "Chúc các em  vui vẻ!"
+        },
+        "9": {
+          "status": "hidden",
+          "url": "",
+          "note": ""
+        }
+      }
+    },
+    {
+      "id": "sub_4",
+      "enabled": false,
+      "name": "KHTN",
+      "icon": "🔬",
+      "description": "Khoa học tự nhiên tổng hợp",
+      "grades": {
+        "6": {
+          "status": "soon",
+          "url": "",
+          "note": "Đang cập nhật"
+        },
+        "7": {
+          "status": "soon",
+          "url": "",
+          "note": "Đang cập nhật"
+        },
+        "8": {
+          "status": "hidden",
+          "url": "",
+          "note": ""
+        },
+        "9": {
+          "status": "hidden",
+          "url": "",
+          "note": ""
+        }
+      }
+    }
+  ]
+}
+  </script>
+
+  <script>
+    // 1. Lọc nhanh theo Khối lớp
+    function filterByGrade(grade, btnEl) {
+      document.querySelectorAll('.filter-chip').forEach(c => c.classList.remove('active'));
+      if (btnEl) btnEl.classList.add('active');
+
+      document.querySelectorAll('.subject-card').forEach(card => {
+        const cardGrades = (card.getAttribute('data-grades') || '').split(',');
+        if (grade === 'all' || cardGrades.includes(String(grade))) {
+          card.style.display = 'block';
+          card.querySelectorAll('.grade-btn').forEach(btn => {
+            if (grade === 'all' || btn.getAttribute('data-grade') === String(grade)) {
+              btn.style.display = 'flex';
+            } else {
+              btn.style.display = 'none';
+            }
+          });
+        } else {
+          card.style.display = 'none';
+        }
+      });
+    }
+
+    // 2. Thông báo khi bấm vào khối Sắp mở
+    function notifyComingSoon(subjectName, grade) {
+      showStudentToast('⏳ Đề ' + subjectName + ' Khối ' + grade + ' đang được thầy/cô cập nhật!');
+    }
+
+    function showStudentToast(msg) {
+      const t = document.getElementById('student-toast');
+      t.innerText = msg;
+      t.classList.add('show');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => t.classList.remove('show'), 2800);
+    }
+
+    // 3. Sao chép đường dẫn trang web (tương thích iFrame & Mobile)
+    function copyPageLink() {
+      const currentUrl = window.location.href;
+      const tempInput = document.createElement('input');
+      tempInput.value = currentUrl;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      tempInput.setSelectionRange(0, 99999);
+      try {
+        document.execCommand('copy');
+        showStudentToast('✅ Đã sao chép đường link trang ôn tập!');
+      } catch (e) {
+        showStudentToast('⚠️ Không thể sao chép tự động, hãy chép trên thanh địa chỉ.');
+      }
+      document.body.removeChild(tempInput);
+    }
+
+    // 4. Trình tạo mã QR thuần JavaScript (Không cần mạng ngoài)
+    function openQrModal() {
+      const currentUrl = window.location.href;
+      document.getElementById('qr-url-text').innerText = currentUrl;
+      drawPureJsQr('qr-canvas', currentUrl);
+      document.getElementById('qr-modal').classList.add('open');
+    }
+
+    function closeQrModal(e) {
+      if (e.target.id === 'qr-modal') {
+        document.getElementById('qr-modal').classList.remove('open');
+      }
+    }
+
+    // Bộ tạo ma trận QR Code chuẩn ISO/IEC 18004 (Byte mode, ECC Level L, tự động chọn Version 1-10)
+    function drawPureJsQr(canvasId, text) {
+      const canvas = document.getElementById(canvasId);
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      const matrix = generateQrMatrix(text);
+      const count = matrix.length;
+      const size = canvas.width;
+      const quietZone = 2;
+      const cellSize = size / (count + quietZone * 2);
+
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, size, size);
+
+      ctx.fillStyle = '#0f172a';
+      for (let r = 0; r < count; r++) {
+        for (let c = 0; c < count; c++) {
+          if (matrix[r][c]) {
+            ctx.fillRect(
+              Math.floor((c + quietZone) * cellSize),
+              Math.floor((r + quietZone) * cellSize),
+              Math.ceil(cellSize),
+              Math.ceil(cellSize)
+            );
+          }
+        }
+      }
+    }
+
+    function generateQrMatrix(str) {
+      const utf8 = unescape(encodeURIComponent(str));
+      const bytes = [];
+      for (let i = 0; i < utf8.length; i++) bytes.push(utf8.charCodeAt(i));
+
+      // Bảng thông số Version 1..10 mức sửa lỗi L (Data codewords, EC codewords per block, blocks)
+      const VERSIONS = [
+        null,
+        { size: 21, dataBytes: 19, ecBytes: 7, align: [] },
+        { size: 25, dataBytes: 34, ecBytes: 10, align: [6, 18] },
+        { size: 29, dataBytes: 55, ecBytes: 15, align: [6, 22] },
+        { size: 33, dataBytes: 80, ecBytes: 20, align: [6, 26] },
+        { size: 37, dataBytes: 108, ecBytes: 26, align: [6, 30] },
+        { size: 41, dataBytes: 136, ecBytes: 18, blocks: 2, align: [6, 34] },
+        { size: 45, dataBytes: 156, ecBytes: 20, blocks: 2, align: [6, 22, 38] },
+        { size: 49, dataBytes: 194, ecBytes: 24, blocks: 2, align: [6, 24, 42] },
+        { size: 53, dataBytes: 232, ecBytes: 30, blocks: 2, align: [6, 26, 46] },
+        { size: 57, dataBytes: 274, ecBytes: 18, blocks: 4, align: [6, 28, 50] }
+      ];
+
+      let ver = 1;
+      for (let v = 1; v <= 10; v++) {
+        const headerLen = v < 10 ? 2 : 3;
+        if (bytes.length + headerLen <= VERSIONS[v].dataBytes) {
+          ver = v;
+          break;
+        }
+        if (v === 10) {
+          ver = 10;
+          bytes.length = VERSIONS[10].dataBytes - 3;
+        }
+      }
+
+      const info = VERSIONS[ver];
+      const N = info.size;
+      const bits = [];
+      const pushBits = (val, len) => {
+        for (let i = len - 1; i >= 0; i--) bits.push((val >>> i) & 1);
+      };
+
+      // Mode 0100 (Byte)
+      pushBits(4, 4);
+      pushBits(bytes.length, ver < 10 ? 8 : 16);
+      bytes.forEach(b => pushBits(b, 8));
+      pushBits(0, Math.min(4, info.dataBytes * 8 - bits.length));
+      while (bits.length % 8 !== 0) bits.push(0);
+
+      const dataWords = [];
+      for (let i = 0; i < bits.length; i += 8) {
+        let w = 0;
+        for (let b = 0; b < 8; b++) w = (w << 1) | bits[i + b];
+        dataWords.push(w);
+      }
+      const padBytes = [0xec, 0x11];
+      let padIdx = 0;
+      while (dataWords.length < info.dataBytes) {
+        dataWords.push(padBytes[padIdx % 2]);
+        padIdx++;
+      }
+
+      // Tính Reed-Solomon ECC trên trường GF(256)
+      const GF_EXP = new Array(512), GF_LOG = new Array(256);
+      let x = 1;
+      for (let i = 0; i < 255; i++) {
+        GF_EXP[i] = x;
+        GF_LOG[x] = i;
+        x <<= 1;
+        if (x & 0x100) x ^= 0x11d;
+      }
+      for (let i = 255; i < 512; i++) GF_EXP[i] = GF_EXP[i - 255];
+
+      const gfMul = (a, b) => (a === 0 || b === 0) ? 0 : GF_EXP[GF_LOG[a] + GF_LOG[b]];
+      function rsGenPoly(deg) {
+        let poly = [1];
+        for (let i = 0; i < deg; i++) {
+          const next = new Array(poly.length + 1).fill(0);
+          for (let j = 0; j < poly.length; j++) {
+            next[j] ^= poly[j];
+            next[j + 1] ^= gfMul(poly[j], GF_EXP[i]);
+          }
+          poly = next;
+        }
+        return poly;
+      }
+      function rsEncode(data, ecLen) {
+        const gen = rsGenPoly(ecLen);
+        const rem = data.concat(new Array(ecLen).fill(0));
+        for (let i = 0; i < data.length; i++) {
+          const coef = rem[i];
+          if (coef !== 0) {
+            for (let j = 0; j < gen.length; j++) {
+              rem[i + j] ^= gfMul(gen[j], coef);
+            }
+          }
+        }
+        return rem.slice(data.length);
+      }
+
+      const numBlocks = info.blocks || 1;
+      const shortBlockLen = Math.floor(info.dataBytes / numBlocks);
+      const longBlocks = info.dataBytes % numBlocks;
+      const dataBlocks = [], ecBlocks = [];
+      let offset = 0;
+      for (let b = 0; b < numBlocks; b++) {
+        const len = shortBlockLen + (b >= numBlocks - longBlocks ? 1 : 0);
+        const block = dataWords.slice(offset, offset + len);
+        offset += len;
+        dataBlocks.push(block);
+        ecBlocks.push(rsEncode(block, info.ecBytes));
+      }
+
+      const finalBytes = [];
+      const maxDataLen = shortBlockLen + (longBlocks > 0 ? 1 : 0);
+      for (let i = 0; i < maxDataLen; i++) {
+        for (let b = 0; b < numBlocks; b++) {
+          if (i < dataBlocks[b].length) finalBytes.push(dataBlocks[b][i]);
+        }
+      }
+      for (let i = 0; i < info.ecBytes; i++) {
+        for (let b = 0; b < numBlocks; b++) finalBytes.push(ecBlocks[b][i]);
+      }
+
+      // Khởi tạo ma trận N x N
+      const grid = Array.from({ length: N }, () => new Array(N).fill(null));
+      const isFunc = Array.from({ length: N }, () => new Array(N).fill(false));
+
+      const setMod = (r, c, val) => {
+        if (r >= 0 && r < N && c >= 0 && c < N) {
+          grid[r][c] = val ? 1 : 0;
+          isFunc[r][c] = true;
+        }
+      };
+
+      // Finder patterns 7x7 + separator
+      const placeFinder = (row, col) => {
+        for (let r = -1; r <= 7; r++) {
+          for (let c = -1; c <= 7; c++) {
+            const on = r >= 0 && r <= 6 && c >= 0 && c <= 6 &&
+              (r === 0 || r === 6 || c === 0 || c === 6 || (r >= 2 && r <= 4 && c >= 2 && c <= 4));
+            setMod(row + r, col + c, on);
+          }
+        }
+      };
+      placeFinder(0, 0);
+      placeFinder(0, N - 7);
+      placeFinder(N - 7, 0);
+
+      // Alignment patterns
+      const ap = info.align;
+      for (let i = 0; i < ap.length; i++) {
+        for (let j = 0; j < ap.length; j++) {
+          const r = ap[i], c = ap[j];
+          if (isFunc[r][c]) continue;
+          for (let dr = -2; dr <= 2; dr++) {
+            for (let dc = -2; dc <= 2; dc++) {
+              setMod(r + dr, c + dc, Math.abs(dr) === 2 || Math.abs(dc) === 2 || (dr === 0 && dc === 0));
+            }
+          }
+        }
+      }
+
+      // Timing patterns
+      for (let i = 8; i < N - 8; i++) {
+        if (!isFunc[6][i]) setMod(6, i, i % 2 === 0);
+        if (!isFunc[i][6]) setMod(i, 6, i % 2 === 0);
+      }
+
+      // Dark module & reserve format area
+      setMod(N - 8, 8, true);
+      for (let i = 0; i < 9; i++) {
+        if (!isFunc[8][i]) isFunc[8][i] = true;
+        if (!isFunc[i][8]) isFunc[i][8] = true;
+      }
+      for (let i = 0; i < 8; i++) {
+        if (!isFunc[8][N - 1 - i]) isFunc[8][N - 1 - i] = true;
+        if (!isFunc[N - 1 - i][8]) isFunc[N - 1 - i][8] = true;
+      }
+      if (ver >= 7) {
+        for (let i = 0; i < 6; i++) {
+          for (let j = 0; j < 3; j++) {
+            isFunc[N - 11 + j][i] = true;
+            isFunc[i][N - 11 + j] = true;
+          }
+        }
+      }
+
+      // Đổ dữ liệu theo đường zig-zag + Mask 0 ((r + c) % 2 === 0)
+      const allBits = [];
+      finalBytes.forEach(byte => {
+        for (let b = 7; b >= 0; b--) allBits.push((byte >>> b) & 1);
+      });
+
+      let bitIdx = 0;
+      let up = true;
+      for (let right = N - 1; right >= 1; right -= 2) {
+        if (right === 6) right = 5;
+        for (let vert = 0; vert < N; vert++) {
+          const r = up ? N - 1 - vert : vert;
+          for (let lr = 0; lr < 2; lr++) {
+            const c = right - lr;
+            if (!isFunc[r][c]) {
+              const bit = bitIdx < allBits.length ? allBits[bitIdx++] : 0;
+              const mask = (r + c) % 2 === 0 ? 1 : 0;
+              grid[r][c] = bit ^ mask;
+            }
+          }
+        }
+        up = !up;
+      }
+
+      // Format info cho ECC Level L (01), Mask 0 (000) -> 0x77c4
+      const fmtBits = 0x77c4;
+      for (let i = 0; i < 6; i++) setMod(8, i, (fmtBits >>> (14 - i)) & 1);
+      setMod(8, 7, (fmtBits >>> 8) & 1);
+      setMod(8, 8, (fmtBits >>> 7) & 1);
+      setMod(7, 8, (fmtBits >>> 6) & 1);
+      for (let i = 0; i < 6; i++) setMod(5 - i, 8, (fmtBits >>> (5 - i)) & 1);
+      for (let i = 0; i < 8; i++) setMod(8, N - 1 - i, (fmtBits >>> i) & 1);
+      for (let i = 0; i < 7; i++) setMod(N - 7 + i, 8, (fmtBits >>> (14 - i)) & 1);
+
+      return grid;
+    }
+  </script>
+</body>
+</html>
